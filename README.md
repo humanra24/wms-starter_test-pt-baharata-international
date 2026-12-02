@@ -49,10 +49,9 @@ Browser ──► frontend (Next.js, :3000)
 
 ## Struktur folder
 
-````
+```
 ## Struktur Folder
 
-```text
 wms-starter/
 ├── backend/
 │   ├── cmd/
@@ -103,7 +102,7 @@ wms-starter/
 ├── CATATAN.md
 ├── Makefile
 └── README.md
-````
+```
 
 ### Keterangan Folder
 
