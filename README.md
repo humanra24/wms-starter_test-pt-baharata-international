@@ -49,26 +49,80 @@ Browser ──► frontend (Next.js, :3000)
 
 ## Struktur folder
 
-```
-backend/
-  cmd/server/          menjalankan warehouse-service (:8000) dan simulasi sumber (:8001)
-  internal/config/     konfigurasi dari environment
-  internal/httpx/      bentuk respons seragam {"data": ...} / {"error": ...}
-  internal/master/     master produk dan bundle (dibaca dari data/)
-  internal/produk/     CONTOH fitur lengkap: handler -> service -> repository + test
-  internal/warehouse/  merakit app: middleware dan pendaftaran rute
-  internal/sumber/     SIMULASI service lain. Jangan diubah, jangan diimpor.
-  data/
-    produk.json        master produk: SKU, nama, gudang, rak (satu produk = satu gudang + satu rak)
-    bundle.json        paket (bundle): satu SKU penjualan yang berisi beberapa produk
-    orders.json        hanya dibaca simulasi sumber; warehouse membacanya lewat HTTP
-frontend/
-  app/                 halaman (Beranda, Produk = contoh halaman daftar, Pick List)
-  components/ui/       Button, Table, Skeleton, Alert
-  lib/api.ts           helper fetch ke warehouse-service
-docs/
-  KONTRAK-SUMBER.md    kontrak API sumber pesanan
-```
+````
+## Struktur Folder
+
+```text
+wms-starter/
+├── backend/
+│   ├── cmd/
+│   │   └── server/
+│   │       └── main.go
+│   ├── data/
+│   │   ├── bundle.json
+│   │   ├── orders.json
+│   │   └── produk.json
+│   ├── internal/
+│   │   ├── config/
+│   │   │   └── config.go
+│   │   ├── httpx/
+│   │   │   └── respons.go
+│   │   ├── master/
+│   │   │   └── master.go
+│   │   ├── produk/
+│   │   │   ├── handler.go
+│   │   │   ├── handler_test.go
+│   │   │   └── service.go
+│   │   ├── sumber/
+│   │   │   └── server.go
+│   │   └── warehouse/
+│   │       ├── app.go
+│   │       ├── ambil.go
+│   │       ├── client.go
+│   │       ├── picklist.go
+│   │       └── picklist_service.go
+│   ├── go.mod
+│   └── go.sum
+│
+├── docs/
+│   └── KONTRAK-SUMBER.md
+│
+├── frontend/
+│   ├── app/
+│   │   └── pick-list/
+│   │       └── page.tsx
+│   ├── lib/
+│   │   ├── api.ts
+│   │   └── types.ts
+│   ├── components/
+│   │   └── ui/
+│   ├── package.json
+│   └── ...
+│
+├── .gitignore
+├── CATATAN.md
+├── Makefile
+└── README.md
+````
+
+### Keterangan Folder
+
+- `backend/cmd/server`: Entry point untuk menjalankan Warehouse Service.
+- `backend/internal/config`: Konfigurasi aplikasi dan environment.
+- `backend/internal/httpx`: Helper response HTTP API.
+- `backend/internal/master`: Membaca dan mengelola data master produk, bundle, dan gudang.
+- `backend/internal/produk`: Handler dan service untuk pengelolaan produk.
+- `backend/internal/sumber`: Simulasi Source Service beserta data pesanan.
+- `backend/internal/warehouse`: Integrasi Source Service, pengambilan pesanan, dan perhitungan pick list.
+- `backend/data`: Data JSON untuk produk, bundle, dan pesanan.
+- `docs`: Dokumentasi kontrak API Source Service.
+- `frontend/app`: Halaman aplikasi Next.js.
+- `frontend/components`: Komponen UI yang digunakan frontend.
+- `frontend/lib`: API client dan definisi tipe TypeScript.
+- `CATATAN.md`: Catatan implementasi, asumsi, dan keputusan teknis.
+- `Makefile`: Perintah bantu untuk instalasi, menjalankan, dan pengujian aplikasi.
+
+````
 
 ## Endpoint yang sudah ada
 
@@ -80,4 +134,4 @@ docs/
 
 ```bash
 make test        # go test ./... di backend
-```
+````
