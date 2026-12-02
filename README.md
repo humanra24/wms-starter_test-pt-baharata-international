@@ -106,20 +106,25 @@ wms-starter/
 
 ### Keterangan Folder
 
-- `backend/cmd/server`: Entry point untuk menjalankan Warehouse Service.
-- `backend/internal/config`: Konfigurasi aplikasi dan environment.
-- `backend/internal/httpx`: Helper response HTTP API.
-- `backend/internal/master`: Membaca dan mengelola data master produk, bundle, dan gudang.
-- `backend/internal/produk`: Handler dan service untuk pengelolaan produk.
-- `backend/internal/sumber`: Simulasi Source Service beserta data pesanan.
-- `backend/internal/warehouse`: Integrasi Source Service, pengambilan pesanan, dan perhitungan pick list.
-- `backend/data`: Data JSON untuk produk, bundle, dan pesanan.
-- `docs`: Dokumentasi kontrak API Source Service.
-- `frontend/app`: Halaman aplikasi Next.js.
-- `frontend/components`: Komponen UI yang digunakan frontend.
-- `frontend/lib`: API client dan definisi tipe TypeScript.
-- `CATATAN.md`: Catatan implementasi, asumsi, dan keputusan teknis.
-- `Makefile`: Perintah bantu untuk instalasi, menjalankan, dan pengujian aplikasi.
+- `backend/cmd/server`: Entry point untuk inisialisasi dan menjalankan Warehouse Service.
+- `backend/internal/config`: Membaca dan mengelola konfigurasi aplikasi dari environment.
+- `backend/internal/httpx`: Menyediakan helper untuk standarisasi response HTTP API.
+- `backend/internal/master`: Memuat dan menyediakan akses data master produk, bundle, serta informasi gudang dan rak.
+- `backend/internal/produk`: Menangani endpoint dan business logic pengelolaan produk, termasuk pengujian service.
+- `backend/internal/sumber`: Menyediakan Source Service simulasi sebagai sumber data pesanan.
+- `backend/internal/warehouse`: Menangani proses warehouse, meliputi:
+  - `app.go`: Inisialisasi aplikasi Fiber dan registrasi route.
+  - `client.go`: Komunikasi HTTP dengan Source Service untuk mengambil pesanan dan memperbarui status pesanan.
+  - `picklist.go`: Handler endpoint pengambilan pick list.
+  - `picklist_service.go`: Business logic agregasi pesanan, ekspansi bundle, pengelompokan produk berdasarkan rak, dan penanganan produk yang belum terpetakan.
+  - `ambil.go`: Handler proses pengambilan pesanan dan perubahan status menjadi `PICKING`.
+- `backend/data`: Menyimpan data JSON untuk master produk, bundle, dan pesanan.
+- `docs`: Dokumentasi kontrak komunikasi API antara Warehouse Service dan Source Service.
+- `frontend/app`: Halaman dan routing aplikasi Next.js, termasuk halaman Pick List.
+- `frontend/components`: Komponen antarmuka yang digunakan kembali pada halaman frontend.
+- `frontend/lib`: Modul pendukung frontend, termasuk API client (`api.ts`) dan definisi tipe data TypeScript (`types.ts`).
+- `CATATAN.md`: Dokumentasi catatan implementasi, asumsi, batasan, dan keputusan teknis selama pengerjaan.
+- `Makefile`: Menyediakan perintah otomatis untuk instalasi dependency, menjalankan aplikasi, dan menjalankan pengujian.
 
 ````
 
